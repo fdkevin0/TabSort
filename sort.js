@@ -11,10 +11,15 @@ const TRACKING_PARAMS = new Set([
   'spm', 'vd_source', 'from_spmid', 'igshid', 'mc_cid', 'mc_eid', 'ref_src',
 ]);
 const NEW_TAB_PROTOCOLS = new Set(['chrome:', 'edge:', 'brave:']);
+const SAFARI_BLANK_PROTOCOLS = new Set(['favorites:', 'topsites:']);
+const EXTENSION_PROTOCOLS = new Set(['chrome-extension:', 'safari-web-extension:']);
 
 function isBlankUrl(urlObj) {
   if (urlObj.protocol === 'about:') {
     return urlObj.pathname === 'blank' || urlObj.pathname === 'newtab';
+  }
+  if (SAFARI_BLANK_PROTOCOLS.has(urlObj.protocol)) {
+    return true;
   }
   if (NEW_TAB_PROTOCOLS.has(urlObj.protocol)) {
     return urlObj.hostname === 'newtab' || urlObj.hostname === 'new-tab-page';
@@ -82,7 +87,7 @@ function parseSortKey(tab) {
     let hasWww = false;
     if (isWeb && host) {
       ({ clusterKey, tldParts, subParts, hasWww } = parseWebDomain(host));
-    } else if (u.protocol === 'chrome-extension:' && host) {
+    } else if (EXTENSION_PROTOCOLS.has(u.protocol) && host) {
       clusterKey = `ext:${host}`;
     } else {
       clusterKey = `scheme:${u.protocol}`;

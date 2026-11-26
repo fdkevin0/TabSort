@@ -84,3 +84,16 @@ test('places blank tabs last while supporting pendingUrl and view-source', () =>
     blank,
   ]);
 });
+
+test('handles Safari blank pages and safari-web-extension clustering', () => {
+  const favorites = { id: 1, index: 0, url: 'favorites://' };
+  const extSettings = { id: 2, index: 1, url: 'safari-web-extension://abc-123/settings.html' };
+  const topSites = { id: 3, index: 2, url: 'topsites://' };
+  const site = { id: 4, index: 3, url: 'https://apple.com/' };
+  const extIndex = { id: 5, index: 4, url: 'safari-web-extension://abc-123/index.html' };
+
+  assert.deepStrictEqual(
+    sortTargetTabs([favorites, extSettings, topSites, site, extIndex]),
+    [extIndex, extSettings, site, favorites, topSites]
+  );
+});

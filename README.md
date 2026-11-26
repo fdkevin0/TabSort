@@ -1,6 +1,6 @@
 # TabSort
 
-One-click Chromium extension that sorts tabs by domain cluster and URL while keeping tab groups and site positions intact.
+One-click browser extension for Chromium (Chrome, Edge, Brave) and macOS Safari that sorts tabs by domain cluster and URL while keeping tab groups and site positions intact.
 
 ## Sorting Behavior
 
@@ -12,10 +12,19 @@ One-click Chromium extension that sorts tabs by domain cluster and URL while kee
 
 ## Install
 
+### Chromium (Chrome / Edge / Brave)
+
 1. Download and extract the latest `TabSort-v*.zip` from [Releases](https://github.com/fdkevin0/TabSort/releases), or clone this repository.
 2. Open `chrome://extensions` in Chrome (or the equivalent extensions page in Edge/Brave).
 3. Enable **Developer mode**.
 4. Click **Load unpacked** and select the extracted folder.
+
+### Safari (macOS)
+
+1. Clone this repository and open `safari/TabSort/TabSort.xcodeproj` in Xcode.
+2. Build and run the `TabSort` scheme (`Cmd+R`) to launch the TabSort app.
+3. For local unsigned builds, enable **Develop -> Allow Unsigned Extensions** in Safari (turn on the Develop menu in **Safari -> Settings -> Advanced** if hidden).
+4. Open **Safari -> Settings -> Extensions** and enable **TabSort**.
 
 ## Development
 

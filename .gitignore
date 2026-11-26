@@ -4,3 +4,6 @@ dist/
 *.zip
 .vscode/
 .idea/
+xcuserdata/
+*.xcuserstate
+DerivedData/

@@ -1,10 +1,12 @@
 import { sortTargetTabs } from './sort.js';
 
+// Safari exposes Promise-based APIs on `browser`; Chromium uses `chrome`.
+const api = globalThis.browser ?? globalThis.chrome;
 const TAB_GROUP_ID_NONE = -1;
-const TAB_ID_NONE = chrome.tabs.TAB_ID_NONE ?? -1;
+const TAB_ID_NONE = api.tabs.TAB_ID_NONE ?? -1;
 const sortingWindows = new Set();
 
-chrome.action.onClicked.addListener(async (tab) => {
+api.action.onClicked.addListener(async (tab) => {
   const windowId = tab?.windowId;
   const lockKey = windowId ?? 'current';
   if (sortingWindows.has(lockKey)) return;
@@ -12,7 +14,7 @@ chrome.action.onClicked.addListener(async (tab) => {
 
   try {
     const query = windowId != null ? { windowId } : { currentWindow: true };
-    const tabs = await chrome.tabs.query(query);
+    const tabs = await api.tabs.query(query);
 
     const activeGroupId = tab?.groupId ?? TAB_GROUP_ID_NONE;
     const inGroup = activeGroupId !== TAB_GROUP_ID_NONE;
@@ -32,7 +34,7 @@ chrome.action.onClicked.addListener(async (tab) => {
 
     if (sorted.every((t, i) => t.id === targetTabs[i].id)) return;
 
-    await chrome.tabs.move(
+    await api.tabs.move(
       sorted.map((t) => t.id),
       { index: targetTabs[0].index }
     );
